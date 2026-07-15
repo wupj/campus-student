@@ -1,0 +1,28 @@
+.nut-searchbar {
+  margin-top: 16rpx;
+  padding: 6rpx 0;
+  background: #fff;
+}
+.swiper-wrapper {
+  height: 160rpx;
+  margin-top: 20rpx;
+  background: #fff;
+  .swiper-slide {
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+.grid-wrapper {
+  margin-top: 20rpx;
+  border: none;
+  .nut-grid-item-content {
+    border: none;
+    .nut-grid-item-text {
+      font-size: 14rpx;
+      font-weight: bold;
+      color: #333;
+    }
+  }
+}

@@ -1,0 +1,339 @@
+// ============================================
+// Campus Student - Global Mixins
+// Reusable utility patterns
+// ============================================
+
+// ============================================
+// Responsive Typography
+// ============================================
+@mixin font-size-responsive($size-xs, $size-lg: null, $size-xl: null) {
+  font-size: $size-xs;
+
+  @if $size-lg != null {
+    @include media-md {
+      font-size: $size-lg;
+    }
+  }
+
+  @if $size-xl != null {
+    @include media-xl {
+      font-size: $size-xl;
+    }
+  }
+}
+
+// ============================================
+// Responsive Spacing
+// ============================================
+@mixin padding-responsive($p-xs, $p-md: null, $p-lg: null) {
+  padding: $p-xs;
+
+  @if $p-md != null {
+    @include media-md {
+      padding: $p-md;
+    }
+  }
+
+  @if $p-lg != null {
+    @include media-xl {
+      padding: $p-lg;
+    }
+  }
+}
+
+@mixin margin-responsive($m-xs, $m-md: null, $m-lg: null) {
+  margin: $m-xs;
+
+  @if $m-md != null {
+    @include media-md {
+      margin: $m-md;
+    }
+  }
+
+  @if $m-lg != null {
+    @include media-xl {
+      margin: $m-lg;
+    }
+  }
+}
+
+// ============================================
+// Aspect Ratio
+// ============================================
+@mixin aspect-ratio($width, $height) {
+  position: relative;
+
+  &::before {
+    content: '';
+    display: block;
+    padding-top: ($height / $width) * 100%;
+  }
+
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ============================================
+// Image Optimizations
+// ============================================
+@mixin image-optimized($width, $height) {
+  width: $width;
+  height: $height;
+  object-fit: cover;
+  loading: lazy;
+  decoding: async;
+}
+
+// ============================================
+// Button Styles
+// ============================================
+@mixin button-base {
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.3);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $color-primary;
+  color: $color-bg-primary;
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
+
+  &:active {
+    background-color: $color-primary-active;
+  }
+
+  &[disabled],
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// ============================================
+// Card Styles
+// ============================================
+@mixin card-base {
+  background-color: $color-bg-primary;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+}
+
+// ============================================
+// Navigation Styles
+// ============================================
+@mixin nav-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-bg-primary;
+  box-shadow: $shadow-sm;
+  z-index: $z-sticky;
+}
+
+// ============================================
+// Input Styles
+// ============================================
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  background-color: $color-bg-primary;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+  }
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+
+  &:disabled {
+    background-color: $color-bg-secondary;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================
+// Table Styles
+// ============================================
+@mixin table-base {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  th,
+  td {
+    padding: $spacing-sm $spacing-md;
+    text-align: left;
+    border-bottom: 1px solid $color-border-light;
+  }
+
+  th {
+    background-color: $color-bg-secondary;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+  }
+
+  tr:last-child {
+    th,
+    td {
+      border-bottom: none;
+    }
+  }
+
+  tr:hover {
+    background-color: $color-bg-secondary;
+  }
+}
+
+// ============================================
+// Loading States
+// ============================================
+@mixin loading-skeleton {
+  background: linear-gradient(
+    90deg,
+    $color-bg-secondary 25%,
+    $color-bg-tertiary 50%,
+    $color-bg-secondary 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// ============================================
+// Animations
+// ============================================
+@mixin fade-in {
+  animation: fadeIn $transition-base ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@mixin slide-up {
+  animation: slideUp $transition-base ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@mixin slide-down {
+  animation: slideDown $transition-base ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// ============================================
+// Focus Management
+// ============================================
+@mixin focus-ring($color: $color-primary) {
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($color, 0.3);
+  }
+}
+
+// ============================================
+// Accessibility
+// ============================================
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// ============================================
+// Clearfix
+// ============================================
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// ============================================
+// Hide Scrollbar
+// ============================================
+@mixin hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ============================================
+// Backdrop Blur
+// ============================================
+@mixin backdrop-blur($amount: 10px) {
+  backdrop-filter: blur($amount);
+  -webkit-backdrop-filter: blur($amount);
+}

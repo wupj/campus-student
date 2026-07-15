@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+dist/
+build/
+
+# Build outputs
+*.min.js
+*.min.css
+*.wasm
+*.wasm.gz
+
+# Configuration files that shouldn't be formatted
+babel.config.js
+postcss.config.js
+tailwind.config.js
+tsconfig.json
+project.config.json
+project.tt.json
+
+# Runtime files
+.cache/
+.temp/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Package management
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Git
+.git/
+.gitignore
+
+# Test reports
+coverage/
+.nyc_output/
+
+# Storybook
+.storybook/
+storybook-static/
+
+# Documentation
+docs/
+README.md
+CHANGELOG.md
+
+# Custom
+assets/
+config/

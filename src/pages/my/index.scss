@@ -1,0 +1,130 @@
+.header {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  margin-top: 10rpx;
+  padding: 10rpx;
+  border-radius: 10rpx;
+}
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #d8d8d8;
+}
+.info {
+  margin-left: 16rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  .name {
+    font-size: 16rpx;
+  }
+  .text {
+    font-size: 14rpx;
+    color: #999;
+    display: flex;
+    gap: 16rpx;
+  }
+}
+.stats {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-top: 16rpx;
+  padding: 16rpx;
+  .stats-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .value {
+      font-size: 16rpx;
+      font-weight: bold;
+    }
+    .text {
+      font-size: 14rpx;
+      color: #999;
+    }
+  }
+}
+.banner {
+  margin-top: 16rpx;
+  background: linear-gradient(90deg, #49c97d, #72d89d);
+  padding: 16rpx;
+  border-radius: 16rpx;
+  color: #fff;
+  display: flex;
+  font-size: 14rpx;
+}
+.orders-card {
+  margin-top: 16rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 16rpx;
+}
+.icons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  .iconItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .icon {
+      width: 40rpx;
+      height: 40rpx;
+      border-radius: 50%;
+      background: #49c97d22;
+      margin-bottom: 8rpx;
+    }
+    .text {
+      font-size: 14rpx;
+    }
+  }
+}
+
+.trade-card {
+  margin-top: 16rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 16rpx;
+  .trade {
+    display: flex;
+    align-items: center;
+  }
+  .thumb {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 6rpx;
+    background: #ddd;
+  }
+  .info {
+    .name {
+      font-size: 14rpx;
+      font-weight: bold;
+    }
+    .text {
+      font-size: 12rpx;
+      color: #999;
+    }
+  }
+}
+
+.menu-card {
+  margin-top: 16rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 16rpx;
+  margin-bottom: 76rpx;
+  .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14rpx 0;
+    border-bottom: 1rpx solid #eee;
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
